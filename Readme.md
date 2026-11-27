@@ -20,6 +20,15 @@ Race the clock on tracks and beat your best lap times. Finish a track to unlock 
 - W / Up: accelerate
 - S / Down: brake / reverse
 - A, D / Left, Right: steer
+- Space: nitro (planned)
+- Esc: pause (planned)
 
+## Project structure
+- Assets/Scripts: C# code (car controller, camera follow)
+- Assets/Scenes: game scenes
+- Assets/Prefabs: reusable objects (planned)
+- Assets/Art: sprites and visuals (planned)
+- Assets/Audio: sound and music (planned)
+- Docs: pitch presentation
 ## Author
 Kainazar Nurdaulet, Game developer, Intro to Unity Game Engine course, 2026
