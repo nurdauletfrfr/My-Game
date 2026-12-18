@@ -12,6 +12,8 @@ public class RaceController : MonoBehaviour
     private LapTracker lapTracker;
     private CarController car;
 
+    public bool IsFinished { get; private set; }
+
     private void Start()
     {
         GameManager manager = GameManager.Instance;
@@ -75,7 +77,7 @@ public class RaceController : MonoBehaviour
     }
 
     private void OnRaceFinished(float raceTime, float bestLap)
-    {
+    {   IsFinished = true;
         car.SetInputEnabled(false);
 
         GameManager manager = GameManager.Instance;

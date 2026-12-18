@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class RaceHud : MonoBehaviour
 {
-    private const float SpeedDisplayFactor = 12f;
+    public const float SpeedDisplayFactor = 12f;
 
     [SerializeField] private TMP_Text lapText;
     [SerializeField] private TMP_Text lapTimeText;

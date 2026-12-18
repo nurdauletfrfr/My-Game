@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -6,8 +7,11 @@ public class GameManager : MonoBehaviour
     public const string MenuSceneName = "MainMenu";
     public const string RaceSceneName = "Race";
 
+    private const string MixerParameter = "MasterVolume";
+
     [SerializeField] private TrackData[] tracks;
     [SerializeField] private CarData[] cars;
+    [SerializeField] private AudioMixer mixer;
 
     private int selectedTrackIndex;
     private int selectedCarIndex;
@@ -41,6 +45,7 @@ public class GameManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         selectedCarIndex = Mathf.Clamp(SaveSystem.GetSelectedCar(), 0, cars.Length - 1);
+        ApplyVolume(SaveSystem.GetVolume());
     }
 
     public bool IsTrackUnlocked(int index)
@@ -74,6 +79,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void SetVolume(float volume)
+    {
+        ApplyVolume(volume);
+        SaveSystem.SetVolume(volume);
+    }
+
     public void LoadRace()
     {
         LoadScene(RaceSceneName);
@@ -82,6 +93,17 @@ public class GameManager : MonoBehaviour
     public void LoadMenu()
     {
         LoadScene(MenuSceneName);
+    }
+
+    private void ApplyVolume(float volume)
+    {
+        if (mixer == null)
+        {
+            return;
+        }
+
+        float decibels = volume > 0.0001f ? Mathf.Log10(volume) * 20f : -80f;
+        mixer.SetFloat(MixerParameter, decibels);
     }
 
     private void LoadScene(string sceneName)
