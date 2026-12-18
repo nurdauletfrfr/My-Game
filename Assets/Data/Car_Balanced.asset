@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2ec67bd76d8c6940aec8ebe1b1ee860, type: 3}
+  m_Name: Car_Balanced
+  m_EditorClassIdentifier: Assembly-CSharp::CarData
+  displayName: Car
+  bodyColor: {r: 1, g: 0, b: 0, a: 1}
+  maxSpeed: 10
+  acceleration: 16
+  turnSpeed: 160
+  grip: 8
+  drag: 1
+  nitroCapacity: 3
+  nitroDrainRate: 1
+  nitroRefillRate: 0.5
+  nitroSpeedMultiplier: 1.4
+  nitroForceMultiplier: 1.6
