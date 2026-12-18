@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cdfdd2ceb8159b40b836dbb622c8b8d, type: 3}
+  m_Name: Track_01_Data
+  m_EditorClassIdentifier: Assembly-CSharp::TrackData
+  displayName: Track 1
+  saveKey: track_01
+  trackPrefab: {fileID: 2755189172449910687, guid: ebc87d77882db7c4fb46c389fc27fef7, type: 3}
+  totalLaps: 3

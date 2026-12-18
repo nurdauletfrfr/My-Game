@@ -4,15 +4,13 @@ using UnityEngine;
 public class LapTracker : MonoBehaviour
 {
     [SerializeField] private int totalLaps = 3;
-    [SerializeField] private bool autoStart = true;
-    [SerializeField] private bool showDebugLabel = true;
 
     private Checkpoint[] checkpoints;
     private int nextCheckpointIndex;
     private int currentLap;
     private float lapTime;
     private float raceTime;
-    private float bestLapTime;
+    private float bestLapTime = float.MaxValue;
     private bool isRunning;
 
     public event Action<int, float> LapCompleted;
@@ -38,14 +36,8 @@ public class LapTracker : MonoBehaviour
         {
             checkpoints[i].Initialize(this, i);
         }
-    }
 
-    private void Start()
-    {
-        if (autoStart)
-        {
-            StartRace();
-        }
+        currentLap = 1;
     }
 
     private void Update()
@@ -57,6 +49,11 @@ public class LapTracker : MonoBehaviour
 
         lapTime += Time.deltaTime;
         raceTime += Time.deltaTime;
+    }
+
+    public void Configure(int laps)
+    {
+        totalLaps = Mathf.Max(1, laps);
     }
 
     public void StartRace()
@@ -90,7 +87,6 @@ public class LapTracker : MonoBehaviour
     {
         bestLapTime = Mathf.Min(bestLapTime, lapTime);
         LapCompleted?.Invoke(currentLap, lapTime);
-        Debug.Log("Lap " + currentLap + ": " + TimeFormatter.Format(lapTime));
 
         if (currentLap >= totalLaps)
         {
@@ -102,18 +98,5 @@ public class LapTracker : MonoBehaviour
         currentLap++;
         lapTime = 0f;
         nextCheckpointIndex = 1;
-    }
-
-    private void OnGUI()
-    {
-        if (!showDebugLabel)
-        {
-            return;
-        }
-
-        GUI.Label(new Rect(10f, 10f, 500f, 25f),
-            "Lap " + currentLap + "/" + totalLaps +
-            "   Lap time " + TimeFormatter.Format(lapTime) +
-            "   Next checkpoint " + nextCheckpointIndex);
     }
 }
